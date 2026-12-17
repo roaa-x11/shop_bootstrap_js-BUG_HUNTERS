@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>تيك مارت | إلكترونيات</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <nav class="navbar navbar-dark bg-dark sticky-top">
+            <div class="container py-2">
+                <a href="#" class="navbar-brand fw-bold">⚡ تيك مارت</a>
+                <button class="btn btn-outline-light" id="cartToggle">السلة
+                    <span id="cartCount" class="badge text-bg-info">0</span>
+                </button>
+            </div>
+        </nav>
+        <header class="hero py-5">
+            <div class="container">
+                <span class="badge text-bg-info mb-2">عروض التقنية</span>
+                <h1 class="fw-bold">اختار جهازك القادم</h1>
+                <p class="mb-0">متجر تجريبي لمهارات JavaScript — الأسعار بالدولار</p>
+            </div>
+        </header>
+        <main class="container py-5">
+            <div class="row g-3 align-items-end mb-4">
+                <div class="col-md-5">
+                    <label for="search" class="form-label">ابحث عن منتج</label>
+                    <input id="search" class="form-control" placeholder="اسم المنتج...">
+                </div>
+                <div class="col-md-4">
+                    <label for="category" class="form-label">الفئة</label>
+                    <select id="category" class="form-select">
+                        <option value="all">كل الفئات</option>
+                        <option value="laptops">لابتوبات</option>
+                        <option value="audio">صوتيات</option>
+                        <option value="accessories">إكسسوارات</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="sort" class="form-label">ترتيب حسب</label>
+                    <select id="sort" class="form-select">
+                        <option value="default">الافتراضي</option>
+                        <option value="low">الأرخص</option>
+                        <option value="high">الأغلى</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row g-4" id="products"></div>
+            <div id="emptyState" class="text-center p-5 d-none">لا توجد منتجات مطابقة.</div>
+        </main>
+        <div id="cartPanel" class="cart-panel shadow-lg" aria-label="سلة المشتريات">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h4 mb-0">سلة المشتريات</h2>
+                <button type="button" id="closeCart" class="btn btn-sm btn-outline-secondary">إغلاق</button>
+            </div>
+            <div id="cartItems"></div>
+            <hr>
+            <label for="coupon" class="form-label">كود خصم</label>
+            <div class="input-group mb-3">
+                <input id="coupon" class="form-control" placeholder="مثال: SAVE10">
+                <button id="applyCoupon" type="button" class="btn btn-outline-primary">تطبيق</button>
+            </div>
+            <p id="couponMessage" class="small" aria-live="polite"></p>
+            <div class="d-flex justify-content-between">
+                <strong>الإجمالي</strong>
+                <strong id="cartTotal">0.00$</strong>
+            </div>
+            <form id="checkout" class="mt-3">
+                <input
+                    id="customerName"
+                    class="form-control mb-2"
+                    placeholder="اسم العميل"
+                    required
+                >
+                <input
+                    id="customerEmail"
+                    type="email"
+                    class="form-control mb-2"
+                    placeholder="البريد الإلكتروني"
+                    required
+                >
+                <button type="submit" class="btn btn-success w-100">تأكيد الطلب</button>
+            </form>
+            <p id="checkoutMessage" class="small mt-3" aria-live="polite"></p>
+        </div>
+        <footer class="bg-dark text-light text-center py-4">تيك مارت © 2026 — مشروع تدريبي</footer>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="app.js"></script>
+    </body>
+</html>

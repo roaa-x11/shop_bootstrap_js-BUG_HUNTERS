@@ -1,0 +1,79 @@
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap");
+body {
+  font-family: Cairo, Tahoma, sans-serif;
+  background: #f4f7fb;
+  color: #1c3243;
+  min-height: 100vh;
+}
+.hero {
+  background: linear-gradient(120deg, #142a45, #156f8b);
+  color: #fff;
+}
+.hero p {
+  color: #cde4ed;
+}
+.product-card {
+  border: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 25px #19344716;
+  height: 100%;
+}
+.product-visual {
+  height: 160px;
+  display: grid;
+  place-items: center;
+  font-size: 4.4rem;
+  background: linear-gradient(135deg, #e5f7fa, #cddce9);
+}
+.product-card .card-body {
+  display: flex;
+  flex-direction: column;
+}
+.product-card .btn {
+  margin-top: auto;
+}
+.cart-panel {
+  position: fixed;
+  z-index: 1050;
+  top: 0;
+  left: 0;
+  width: 420px;
+  max-width: 100vw;
+  height: 100vh;
+  background: #fff;
+  padding: 25px;
+  overflow-y: auto;
+  transform: translateX(-110%);
+  visibility: hidden;
+  transition: transform 0.25s, visibility 0s linear 0.25s;
+}
+.cart-panel.open {
+  transform: translateX(0);
+    visibility: visible;
+  transition: transform 0.25s;
+}
+.cart-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #e7ecf0;
+  padding: 13px 0;
+}
+
+.cart-line button {
+  font-size: 0.75rem;
+}
+.price {
+  color: #116d84;
+  font-weight: 800;
+}
+@media (max-width: 575px) {
+  .cart-panel {
+    width: 100%;
+  }
+  .hero h1 {
+    font-size: 1.65rem;
+  }
+}
